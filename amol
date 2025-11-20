@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>amol100 - IPC ते BNS सर्च टूल</title>
+    <style>
+        body {font-family: Arial, sans-serif; margin:0; background: linear-gradient(135deg, #667eea, #764ba2); color:white; text-align:center; padding:20px;}
+        h1 {font-size:4em; margin:20px 0; text-shadow: 3px 3px 10px rgba(0,0,0,0.5);}
+        .container {max-width:900px; margin:auto; background:rgba(255,255,255,0.95); color:#333; border-radius:20px; padding:30px; box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+        input {width:70%; padding:15px; font-size:1.4em; border:none; border-radius:10px;}
+        button {padding:15px 30px; background:#ff0000; color:white; border:none; border-radius:10px; font-size:1.4em; margin-left:10px; cursor:pointer;}
+        #result {margin:20px; padding:20px; background:#667eea; color:white; border-radius:15px; font-size:1.5em;}
+        table {width:100%; margin-top:30px; border-collapse:collapse; background:white; color:#333; border-radius:10px; overflow:hidden;}
+        th {background:#667eea; color:white; padding:15px;}
+        td {padding:12px; border-bottom:1px solid #ddd;}
+        footer {margin-top:50px; font-size:1.1em;}
+    </style>
+</head>
+<body>
+    <h1>amol100</h1>
+    <p style="font-size:1.6em;">नमस्कार, मी अमोल फटांगरे | Mr Amol Videos</p>
+    <a href="https://www.youtube.com/@MrAmolVideos" style="color:#ff0000; font-size:1.5em; text-decoration:none;">यूट्यूब चॅनल</a>
+
+    <div class="container">
+        <h2>IPC सेक्शन टाका आणि BNS पहा</h2>
+        <input type="text" id="ipcSearch" placeholder="उदा. 302, 498A, 420..." onkeypress="if(event.key==='Enter') searchIPC()">
+        <button onclick="searchIPC()">शोधा</button>
+        <div id="result">येथे रिझल्ट दिसेल...</div>
+
+        <table>
+            <tr><th>IPC</th><th>विषय</th><th>BNS</th><th>नोंद</th></tr>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+
+    <footer>
+        © 2025 amol100 | वरुडी पठार, संगमनेर | सायबर सिक्युरिटी & कायदा
+    </footer>
+
+    <script>
+        const data = [
+            {ipc:34, desc:"Common Intention", bns:36, note:"No change"},
+            {ipc:120B, desc:"Criminal Conspiracy", bns:"61(2)", note:"Modified"},
+            {ipc:302, desc:"Murder", bns:"103(1)", note:"Same"},
+            {ipc:307, desc:"Attempt to Murder", bns:109, note:"Same"},
+            {ipc:323, desc:"Voluntarily Causing Hurt", bns:"115(1)", note:"Modified"},
+            {ipc:354, desc:"Assault on Woman (Modesty)", bns:74, note:"Same"},
+            {ipc:376, desc:"Rape", bns:63, note:"Now 63-71"},
+            {ipc:379, desc:"Theft", bns:"303(2)", note:"Same"},
+            {ipc:420, desc:"Cheating", bns:318, note:"Same"},
+            {ipc:"498A", desc:"Cruelty by Husband/Relatives", bns:85, note:"Same"},
+            {ipc:506, desc:"Criminal Intimidation", bns:351, note:"Modified"},
+            {ipc:509, desc:"Word/Gesture to Insult Woman", bns:352, note:"New"}
+        ];
+
+        function searchIPC() {
+            const input = document.getElementById("ipcSearch").value.trim();
+            const result = document.getElementById("result");
+            const found = data.find(item => item.ipc == input);
+            if(found){
+                result.innerHTML = `<strong>IPC ${found.ipc}</strong>: ${found.desc}<br><strong>BNS ${found.bns}</strong> (${found.note})`;
+            } else {
+                result.innerHTML = "हा सेक्शन सापडला नाही 😔<br>पूर्ण लिस्ट खाली पहा!";
+            }
+        }
+
+        window.onload = function() {
+            const tbody = document.getElementById("tableBody");
+            data.forEach(d => {
+                tbody.innerHTML += `<tr><td>${d.ipc}</td><td>${d.desc}</td><td>${d.bns}</td><td>${d.note}</td></tr>`;
+            });
+        };
+    </script>
+</body>
+</html>
